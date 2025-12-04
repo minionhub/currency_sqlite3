@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Currency Converter</h2>
+<form action="/convert" method="POST">
+  <input name="usd" type="number" step="0.01" placeholder="USD amount" required />
+  <select name="target">
+    <option value="EUR">EUR</option>
+    <option value="JPY">JPY</option>
+    <option value="GBP">GBP</option>
+  </select>
+  <button type="submit">Convert</button>
+</form>
+
+<h3>History</h3>
+<div id="history"></div>
+
+<script>
+async function loadHistory() {
+  const res = await fetch('/history');
+  const data = await res.json();
+  document.getElementById('history').innerHTML =
+    data.map(r => `<div>${r.usd} USD → ${r.result} ${r.target}</div>`).join('');
+}
+loadHistory();
+</script>
+
+</body>
+</html>
